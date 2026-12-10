@@ -9,6 +9,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
@@ -27,7 +28,9 @@ import androidx.navigation.compose.rememberNavController
 enum class SportsScreen {
     Categories,
     Sports,
-    Detail
+    Detail,
+    Profil, // Room
+    Api     // API
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -50,6 +53,8 @@ fun SportsApp(
     val titre = when (routeCourante) {
         SportsScreen.Sports.name -> uiState.categorieCourante?.nom ?: "Sports"
         SportsScreen.Detail.name -> "Détail du sport"
+        SportsScreen.Profil.name -> "Profils"
+        SportsScreen.Api.name -> "Classement LNH"
         else -> "Mes sports"
     }
 
@@ -65,6 +70,17 @@ fun SportsApp(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                                 contentDescription = "Retour"
                             )
+                        }
+                    }
+                },
+                // Boutons Profils / LNH (seulement sur l'accueil)
+                actions = {
+                    if (routeCourante == SportsScreen.Categories.name) {
+                        TextButton(onClick = { navController.navigate(SportsScreen.Profil.name) }) {
+                            Text("Profils", color = MaterialTheme.colorScheme.onPrimary)
+                        }
+                        TextButton(onClick = { navController.navigate(SportsScreen.Api.name) }) {
+                            Text("LNH", color = MaterialTheme.colorScheme.onPrimary)
                         }
                     }
                 },
@@ -122,6 +138,16 @@ fun SportsApp(
                 if (sport != null) {
                     SportDetailScreen(sport = sport)
                 }
+            }
+
+            // Écran 4 : les profils (Room)
+            composable(route = SportsScreen.Profil.name) {
+                ProfilScreen()
+            }
+
+            // Écran 5 : le classement LNH (API)
+            composable(route = SportsScreen.Api.name) {
+                ApiScreen()
             }
         }
     }
