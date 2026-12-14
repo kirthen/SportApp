@@ -1,5 +1,5 @@
 package com.example.sportsapp.data
-
+// le data source = données fixes
 object DataSource {
 
     val categories: List<Categorie> = listOf(

@@ -1,5 +1,7 @@
 package com.example.sportsapp.ui
 
+// composable() : définit un écran et son contenu quand on navigue vers sa route.
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -24,7 +26,7 @@ fun ApiScreen(
     modifier: Modifier = Modifier,
     viewModel: ApiViewModel = viewModel()
 ) {
-    val uiState by viewModel.uiState.collectAsState()
+    val uiState by viewModel.uiState.collectAsState() // écoute l'état ((chaque changement redessine))
 
     Column(
         modifier = modifier.padding(16.dp),
@@ -43,7 +45,7 @@ fun ApiScreen(
 
         // Liste des équipes
         LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            itemsIndexed(uiState.equipes) { index, equipe ->
+            itemsIndexed(uiState.equipes) { index, equipe -> // comme un "for"
                 Card(modifier = Modifier.fillMaxWidth()) {
                     Row(modifier = Modifier.padding(16.dp)) {
                         Text(

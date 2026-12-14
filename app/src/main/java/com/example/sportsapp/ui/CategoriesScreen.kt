@@ -25,27 +25,27 @@ import com.example.sportsapp.data.Categorie
 
 // Écran 1 : la liste des catégories
 @Composable
-fun CategoriesScreen(
+fun CategoriesScreen( // déclare 3 paramètres qu'on recoit
     categories: List<Categorie>,
     onCategorieClick: (Categorie) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    LazyColumn(
+    LazyColumn( // liste qui defile
         modifier = modifier,
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        items(categories, key = { it.id }) { categorie ->
-            CategorieCarte(
+        items(categories, key = { it.id }) { categorie -> // POUR CHAQUE CATEGORIE (key = id)
+            CategorieCarte( // appelle la methode
                 categorie = categorie,
-                onClick = { onCategorieClick(categorie) }
+                onClick = { onCategorieClick(categorie) } // quand tu CLICK, passe a l'écran suivant
             )
         }
     }
 }
 
 @Composable
-fun CategorieCarte(
+fun CategorieCarte( // declare fonction qui dessine UNE carte avec 3 parametres
     categorie: Categorie,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
@@ -53,20 +53,20 @@ fun CategorieCarte(
     Card(
         modifier = modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick),
+            .clickable(onClick = onClick), // toute la carte est cliquable
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
-            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+            containerColor = MaterialTheme.colorScheme.primaryContainer, // fond
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer // texte
         )
     ) {
-        Row(
+        Row( // LA CATEGORIE DE SPORT en row
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = 130.dp)
                 .padding(20.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(text = categorie.emoji, fontSize = 56.sp)
+            Text(text = categorie.emoji, fontSize = 56.sp) // emoji
             Spacer(modifier = Modifier.width(16.dp))
             Column {
                 Text(

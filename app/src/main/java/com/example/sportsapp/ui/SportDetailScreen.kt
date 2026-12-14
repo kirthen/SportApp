@@ -17,15 +17,15 @@ import com.example.sportsapp.data.Sport
 
 // Écran 3 : le détail d'un sport
 @Composable
-fun SportDetailScreen(
+fun SportDetailScreen( // déclare 2 paramètres qu'on recoit
     sport: Sport,
     modifier: Modifier = Modifier
 ) {
     Column(
         modifier = modifier
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(rememberScrollState()) // si texte trop longue, permet de defiler
             .padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
+        horizontalAlignment = Alignment.CenterHorizontally // toute est centré
     ) {
         Text(text = sport.emoji, fontSize = 96.sp)
         Spacer(modifier = Modifier.height(8.dp))

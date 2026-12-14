@@ -1,7 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
-    id("com.google.devtools.ksp") // KSP (pour Room)
+    id("com.google.devtools.ksp") // KSP (pour que Room génère le code du Dao)
 }
 
 android {

@@ -51,12 +51,12 @@ fun ProfilScreen(
     modifier: Modifier = Modifier,
     viewModel: ProfilViewModel = viewModel()
 ) {
-    val profils by viewModel.profils.collectAsState(initial = emptyList())
+    val profils by viewModel.profils.collectAsState(initial = emptyList()) // on ecoute la table ( emptylist EN attendant Room).
 
     // Formulaire
-    var nom by remember { mutableStateOf("") }
-    var photo by remember { mutableStateOf("") }
-    var role by remember { mutableStateOf(Role.JOUEUR) }
+    var nom by remember { mutableStateOf("") } // ce qui est tapé dans "Nom"
+    var photo by remember { mutableStateOf("") } // la photo (rien au defaut)
+    var role by remember { mutableStateOf(Role.JOUEUR) } // Le rôle coché (JOUEUR par défaut)
     var profilChoisi by remember { mutableStateOf<Profil?>(null) } // null = nouveau profil
 
     // Vider le formulaire
@@ -68,7 +68,8 @@ fun ProfilScreen(
     }
 
     // Caméra
-    val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicturePreview()) { bitmap ->
+    val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicturePreview()) { bitmap -> // Prépare l'ouverture de l'appareil photo
+          // si photo revient      // transforme en texte
         if (bitmap != null) photo = bitmapEnTexte(bitmap)
     }
 
@@ -99,7 +100,7 @@ fun ProfilScreen(
                 )
 
                 // Rôle
-                Role.entries.forEach { r ->
+                Role.entries.forEach { r -> // for du enum class
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically
@@ -112,17 +113,17 @@ fun ProfilScreen(
                 // Boutons
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(
-                        enabled = nom.isNotBlank() && photo.isNotEmpty(),
+                        enabled = nom.isNotBlank() && photo.isNotEmpty(), // actif seulement avec NOM et PHOTO
                         onClick = {
-                            viewModel.sauvegarder(
-                                Profil(id = profilChoisi?.id ?: 0, nom = nom, photo = photo, role = role)
+                            viewModel.sauvegarder( // C ou U (POUR le boutton modifier, si id == id, modifie)
+                                Profil(id = profilChoisi?.id ?: 0, nom = nom, photo = photo, role = role) // id du profil choisi, sinon 0 (= nouveau)
                             )
-                            vider()
+                            vider() // On vide le formulaire
                         }
                     ) {
                         Text(if (profilChoisi == null) "Ajouter" else "Modifier")
                     }
-                    if (profilChoisi != null) {
+                    if (profilChoisi != null) { // si un profile est sélectionné
                         OutlinedButton(onClick = {
                             viewModel.supprimer(profilChoisi!!)
                             vider()
@@ -168,10 +169,11 @@ fun ProfilScreen(
 // Photo ronde (📷 si vide)
 @Composable
 fun PhotoProfil(photo: String, taille: Dp, modifier: Modifier = Modifier) {
-    val bitmap = texteEnBitmap(photo)
+    val bitmap = texteEnBitmap(photo) // RECONVERTIT le texte en image pour afficher
+    // si y'a un image
     if (bitmap != null) {
         Image(
-            bitmap = bitmap.asImageBitmap(),
+            bitmap = bitmap.asImageBitmap(), // convertit en format de Compose POUR utiliser Image()
             contentDescription = "Photo",
             contentScale = ContentScale.Crop,
             modifier = modifier
@@ -193,14 +195,14 @@ fun PhotoProfil(photo: String, taille: Dp, modifier: Modifier = Modifier) {
 
 // Photo -> texte (pour Room)
 fun bitmapEnTexte(bitmap: Bitmap): String {
-    val sortie = ByteArrayOutputStream()
-    bitmap.compress(Bitmap.CompressFormat.JPEG, 90, sortie)
-    return Base64.encodeToString(sortie.toByteArray(), Base64.NO_WRAP)
+    val sortie = ByteArrayOutputStream() // recoit les octets
+    bitmap.compress(Bitmap.CompressFormat.JPEG, 90, sortie) // compress en JPEG (quality 90)
+    return Base64.encodeToString(sortie.toByteArray(), Base64.NO_WRAP) // Octets → texte Base64
 }
 
 // Texte -> photo (pour l'afficher)
 fun texteEnBitmap(texte: String): Bitmap? {
-    if (texte.isEmpty()) return null
-    val octets = Base64.decode(texte, Base64.NO_WRAP)
-    return BitmapFactory.decodeByteArray(octets, 0, octets.size)
+    if (texte.isEmpty()) return null // pas de texte = null
+    val octets = Base64.decode(texte, Base64.NO_WRAP) // Texte → octets
+    return BitmapFactory.decodeByteArray(octets, 0, octets.size) // Octets → image
 }

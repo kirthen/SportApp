@@ -25,7 +25,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 
 // Les trois écrans de l'application (les noms servent de routes)
-enum class SportsScreen {
+enum class SportsScreen { // liste FIXE pour noms d'écrans (prédefinie)
     Categories,
     Sports,
     Detail,
@@ -35,30 +35,30 @@ enum class SportsScreen {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SportsApp(
+fun SportsApp( // 4 paramètres
     windowSize: WindowWidthSizeClass,
     modifier: Modifier = Modifier,
     viewModel: SportsViewModel = viewModel(),
     navController: NavHostController = rememberNavController()
 ) {
-    val uiState by viewModel.uiState.collectAsState()
+    val uiState by viewModel.uiState.collectAsState() // écoute l'état (chaque changement redessine)
 
-    val backStackEntry by navController.currentBackStackEntryAsState()
-    val routeCourante = backStackEntry?.destination?.route ?: SportsScreen.Categories.name
-    val peutRetourner = navController.previousBackStackEntry != null
+    val backStackEntry by navController.currentBackStackEntryAsState() // current route
+    val routeCourante = backStackEntry?.destination?.route ?: SportsScreen.Categories.name // nom du current route
+    val peutRetourner = navController.previousBackStackEntry != null // peut retourner ou pas
 
     // Tablette = écran large (Expanded) : liste et détail côte à côte
     val estTablette = windowSize == WindowWidthSizeClass.Expanded
 
-    val titre = when (routeCourante) {
+    val titre = when (routeCourante) { // selon l'écran, CHOISIT LE TITRE
         SportsScreen.Sports.name -> uiState.categorieCourante?.nom ?: "Sports"
         SportsScreen.Detail.name -> "Détail du sport"
         SportsScreen.Profil.name -> "Profils"
         SportsScreen.Api.name -> "Classement LNH"
-        else -> "Mes sports"
+        else -> "Mes sports" // afficher dans le premier ecran
     }
 
-    Scaffold(
+    Scaffold( // barre du haut + contenu (navhost)
         modifier = modifier,
         topBar = {
             TopAppBar(
@@ -92,7 +92,7 @@ fun SportsApp(
             )
         }
     ) { innerPadding ->
-        NavHost(
+        NavHost( // liste des écrans possibles
             navController = navController,
             startDestination = SportsScreen.Categories.name,
             modifier = Modifier.padding(innerPadding)
@@ -101,9 +101,9 @@ fun SportsApp(
             composable(route = SportsScreen.Categories.name) {
                 CategoriesScreen(
                     categories = uiState.categories,
-                    onCategorieClick = { categorie ->
-                        viewModel.choisirCategorie(categorie)
-                        navController.navigate(SportsScreen.Sports.name)
+                    onCategorieClick = { categorie -> // quand tu clic sur une catégorie..
+                        viewModel.choisirCategorie(categorie) // RETENIR categorie dans "categorieCourante"
+                        navController.navigate(SportsScreen.Sports.name) // va à écran 2
                     }
                 )
             }
@@ -117,15 +117,15 @@ fun SportsApp(
                         SportsListAndDetailScreen(
                             sports = categorie.sports,
                             sportCourant = uiState.sportCourant,
-                            onSportClick = { sport -> viewModel.choisirSport(sport) }
+                            onSportClick = { sport -> viewModel.choisirSport(sport) } // enregistre sport dans viewmodel (SANS navigate)
                         )
                     } else {
                         // Téléphone : on navigue vers l'écran de détail
                         SportsListScreen(
                             sports = categorie.sports,
                             onSportClick = { sport ->
-                                viewModel.choisirSport(sport)
-                                navController.navigate(SportsScreen.Detail.name)
+                                viewModel.choisirSport(sport) // retenirr sport dans "sportCourant"
+                                navController.navigate(SportsScreen.Detail.name) // va à écran 3
                             }
                         )
                     }

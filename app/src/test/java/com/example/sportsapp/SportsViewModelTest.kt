@@ -11,12 +11,12 @@ class SportsViewModelTest {
     // Test: choisir une catégorie (Sports d'équipe) ->  le uiState doit contenir cette catégorie
     @Test
     fun choisirCategorie_changeLaCategorie() {
-        val viewModel = SportsViewModel()
-        val categorie = DataSource.categories[0]
+        val viewModel = SportsViewModel() // 1) crée nouvelle instance viemodel
+        val categorie = DataSource.categories[0] // premiere categorie
 
-        viewModel.choisirCategorie(categorie)
+        viewModel.choisirCategorie(categorie) // 2) choisit la categorie
 
-        assertEquals(categorie, viewModel.uiState.value.categorieCourante)
+        assertEquals(categorie, viewModel.uiState.value.categorieCourante) // 3) l'état contient la categorie ou pas?
     }
 
     // Test: choisir un sport (Basketball) -> le uiState doit contenir ce sport

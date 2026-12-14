@@ -19,19 +19,19 @@ data class ApiUiState(
 // ViewModel de l'API
 class ApiViewModel : ViewModel() {
 
-    private val _uiState = MutableStateFlow(ApiUiState())
-    val uiState: StateFlow<ApiUiState> = _uiState.asStateFlow()
+    private val _uiState = MutableStateFlow(ApiUiState()) // crée état initial (private) modifiable
+    val uiState: StateFlow<ApiUiState> = _uiState.asStateFlow() // état PUBLIQUE (lecture seule)
 
-    init {
-        charger() // au démarrage
+    init { // roule quand viewmodel est crée
+        charger() // CHARGE les données quand on ouvre l'écran
     }
 
     // Appel internet
     fun charger() {
-        viewModelScope.launch {
+        viewModelScope.launch { // en arrière plan
             try {
-                val classement = LnhApi.service.getClassement()
-                _uiState.update { it.copy(equipes = classement.standings, message = "") }
+                val classement = LnhApi.service.getClassement() // atendre reponse API
+                _uiState.update { it.copy(equipes = classement.standings, message = "") } // efface le message
             } catch (e: Exception) {
                 _uiState.update { it.copy(message = "Erreur : pas d'internet") }
             }
