@@ -24,7 +24,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 
-// Les trois écrans de l'application (les noms servent de routes)
+// Les cinq écrans de l'application (les noms servent de routes)
 enum class SportsScreen {
     Categories,
     Sports,
@@ -38,9 +38,11 @@ enum class SportsScreen {
 fun SportsApp(
     windowSize: WindowWidthSizeClass,
     modifier: Modifier = Modifier,
+    // state of viewmodel
     viewModel: SportsViewModel = viewModel(),
     navController: NavHostController = rememberNavController()
 ) {
+
     val uiState by viewModel.uiState.collectAsState()
 
     val backStackEntry by navController.currentBackStackEntryAsState()
@@ -92,6 +94,7 @@ fun SportsApp(
             )
         }
     ) { innerPadding ->
+        // shows routes/ the corresponding screens
         NavHost(
             navController = navController,
             startDestination = SportsScreen.Categories.name,

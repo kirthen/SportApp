@@ -59,7 +59,7 @@ fun ProfilScreen(
     var role by remember { mutableStateOf(Role.JOUEUR) }
     var profilChoisi by remember { mutableStateOf<Profil?>(null) } // null = nouveau profil
 
-    // Vider le formulaire
+    // Vider le formulaire, save/cancel
     fun vider() {
         nom = ""
         photo = ""
@@ -115,6 +115,7 @@ fun ProfilScreen(
                         enabled = nom.isNotBlank() && photo.isNotEmpty(),
                         onClick = {
                             viewModel.sauvegarder(
+                                // id = 0 -> nouveau profil, id != 0 -> modification
                                 Profil(id = profilChoisi?.id ?: 0, nom = nom, photo = photo, role = role)
                             )
                             vider()
@@ -137,7 +138,7 @@ fun ProfilScreen(
             }
         }
 
-        // Liste (clic = modifier)
+        // montre les profiles
         items(profils, key = { it.id }) { p ->
             Card(
                 modifier = Modifier

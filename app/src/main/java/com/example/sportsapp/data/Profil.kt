@@ -16,7 +16,7 @@ import kotlinx.coroutines.flow.Flow
 // RÔLES
 enum class Role { JOUEUR, ENTRAINEUR, ARBITRE }
 
-// TABLE (Entity)
+// TABLE (Entity), defini table
 @Entity(tableName = "profils")
 data class Profil(
     @PrimaryKey(autoGenerate = true) val id: Int = 0, // id automatique
@@ -25,7 +25,7 @@ data class Profil(
     val role: Role
 )
 
-// CRUD (Dao)
+// CRUD (Dao), actions avec le data
 @Dao
 interface ProfilDao {
     @Insert
@@ -41,7 +41,7 @@ interface ProfilDao {
     suspend fun supprimer(profil: Profil) // D : Delete
 }
 
-// BASE DE DONNÉES
+// BASE DE DONNÉES, creer db
 @Database(entities = [Profil::class], version = 1, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun profilDao(): ProfilDao

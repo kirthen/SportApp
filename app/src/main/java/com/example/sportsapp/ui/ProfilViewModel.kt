@@ -8,7 +8,7 @@ import com.example.sportsapp.data.Profil
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 
-// ViewModel des profils : parle à Room
+// ViewModel des profils : parle à Room, mechanism derriere les boutons
 class ProfilViewModel(application: Application) : AndroidViewModel(application) {
 
     private val dao = AppDatabase.getDatabase(application).profilDao()

@@ -8,9 +8,13 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
+// utiliser et modifier l'état
 class SportsViewModel : ViewModel() {
 
+    // state que viewmoddel modifie
     private val _uiState = MutableStateFlow(SportsUiState())
+
+    // public state
     val uiState: StateFlow<SportsUiState> = _uiState.asStateFlow()
 
     // Choisir une catégorie : on sélectionne aussi son premier sport

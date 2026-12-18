@@ -19,12 +19,13 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 
 // Écran 5 : classement LNH (API)
+// show data
 @Composable
 fun ApiScreen(
     modifier: Modifier = Modifier,
     viewModel: ApiViewModel = viewModel()
 ) {
-    val uiState by viewModel.uiState.collectAsState()
+    val uiState by viewModel.uiState.collectAsState() // observe changes to viewmodel, then update screen
 
     Column(
         modifier = modifier.padding(16.dp),
